@@ -123,14 +123,21 @@ function logLogoutEvent(username) {
     localStorage.setItem('adminLoginLogs', JSON.stringify(logs));
 }
 
-// Load predictions data from localStorage
+// Load predictions data (client-side only)
 function loadPredictionsData() {
-    const storedData = localStorage.getItem('correctScorePredictions');
-    if (storedData) {
-        predictionsData = JSON.parse(storedData);
+    try {
+        // Use client-side data manager (no server required)
+        predictionsData = window.clientDataManager.getAllPredictions();
         filteredData = [...predictionsData];
         displayPredictions();
         updateDashboardStats();
+        
+        console.log('Loaded', predictionsData.length, 'predictions from client storage');
+    } catch (error) {
+        console.error('Error loading predictions:', error);
+        predictionsData = [];
+        filteredData = [];
+        showNotification('Error loading data: ' + error.message, 'error');
     }
 }
 

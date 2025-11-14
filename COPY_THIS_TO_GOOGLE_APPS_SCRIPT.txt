@@ -1,0 +1,139 @@
+// COPY THIS ENTIRE CODE TO YOUR GOOGLE APPS SCRIPT EDITOR
+
+function doPost(e) {
+  try {
+    const sheet = SpreadsheetApp.getActiveSheet();
+    console.log('Received data:', e.parameter);
+    
+    if (e.parameter.action === 'checkDuplicate') {
+      return checkDuplicate(e.parameter.name, e.parameter.phone);
+    }
+    
+    const timestamp = e.parameter.timestamp || new Date().toISOString();
+    const userName = e.parameter.userName || '';
+    const userPhone = e.parameter.userPhone || '';
+    const matchTeamA = e.parameter.matchTeamA || '';
+    const matchTeamB = e.parameter.matchTeamB || '';
+    const predictionTeamAScore = e.parameter.predictionTeamAScore || '';
+    const predictionTeamBScore = e.parameter.predictionTeamBScore || '';
+    
+    if (!userName || !userPhone || !matchTeamA || !matchTeamB) {
+      return ContentService
+        .createTextOutput(JSON.stringify({
+          result: 'error',
+          error: 'Missing required fields'
+        }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    
+    const duplicate = checkDuplicateEntry(userName, userPhone);
+    if (duplicate.isDuplicate) {
+      return ContentService
+        .createTextOutput(JSON.stringify({
+          result: 'error',
+          error: 'Duplicate entry found',
+          isDuplicate: true,
+          existingData: duplicate.existingData
+        }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    
+    const newRow = [
+      new Date(timestamp),
+      userName,
+      userPhone,
+      matchTeamA,
+      matchTeamB,
+      predictionTeamAScore,
+      predictionTeamBScore
+    ];
+    
+    sheet.appendRow(newRow);
+    console.log('Successfully added row:', newRow);
+    
+    return ContentService
+      .createTextOutput(JSON.stringify({
+        result: 'success',
+        row: sheet.getLastRow(),
+        message: 'Prediction saved successfully!',
+        data: {
+          name: userName,
+          phone: userPhone,
+          match: matchTeamA + ' vs ' + matchTeamB,
+          prediction: predictionTeamAScore + ' - ' + predictionTeamBScore
+        }
+      }))
+      .setMimeType(ContentService.MimeType.JSON);
+      
+  } catch (error) {
+    console.error('Error:', error);
+    return ContentService
+      .createTextOutput(JSON.stringify({
+        result: 'error',
+        error: error.toString()
+      }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function checkDuplicateEntry(name, phone) {
+  try {
+    const sheet = SpreadsheetApp.getActiveSheet();
+    const data = sheet.getDataRange().getValues();
+    
+    for (let i = 1; i < data.length; i++) {
+      const rowName = data[i][1];
+      const rowPhone = data[i][2];
+      
+      if (rowName && rowPhone) {
+        const existingName = rowName.toString().toLowerCase().trim();
+        const existingPhone = rowPhone.toString().replace(/\s/g, '');
+        const inputName = name.toLowerCase().trim();
+        const inputPhone = phone.replace(/\s/g, '');
+        
+        if (existingName === inputName || existingPhone === inputPhone) {
+          return {
+            isDuplicate: true,
+            existingData: {
+              name: rowName,
+              phone: rowPhone,
+              match: (data[i][3] || '') + ' vs ' + (data[i][4] || ''),
+              prediction: (data[i][5] || '') + ' - ' + (data[i][6] || ''),
+              date: data[i][0] ? new Date(data[i][0]).toLocaleDateString() : 'Unknown'
+            }
+          };
+        }
+      }
+    }
+    
+    return { isDuplicate: false };
+    
+  } catch (error) {
+    console.error('Error in checkDuplicateEntry:', error);
+    return { isDuplicate: false };
+  }
+}
+
+function checkDuplicate(name, phone) {
+  const result = checkDuplicateEntry(name, phone);
+  return ContentService
+    .createTextOutput(JSON.stringify(result))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function testSetup() {
+  const sheet = SpreadsheetApp.getActiveSheet();
+  const testRow = [
+    new Date(),
+    'Test User',
+    '+855123456789',
+    'Lucky FC',
+    'Sybelle',
+    '2',
+    '1'
+  ];
+  
+  sheet.appendRow(testRow);
+  console.log('Test data added successfully!');
+  return 'Setup working correctly - check your spreadsheet!';
+}

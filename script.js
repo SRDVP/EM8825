@@ -602,7 +602,7 @@ function goBackToMatches() {
     selectedMatchData = null;
 }
 
-function handleScoreSubmission(e) {
+async function handleScoreSubmission(e) {
     e.preventDefault();
     
     const formData = new FormData(e.target);
@@ -622,15 +622,33 @@ function handleScoreSubmission(e) {
         return;
     }
     
-    // Check for duplicate entries
-    if (isDuplicateEntry(fullName, phoneNumber)) {
-        const duplicateInfo = getDuplicateInfo(fullName, phoneNumber);
-        if (duplicateInfo) {
+    // Show loading state
+    const submitBtn = e.target.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Checking...';
+    submitBtn.disabled = true;
+    
+    try {
+        // Check for duplicates before saving (async)
+        const isDuplicate = await isDuplicateEntry(fullName, phoneNumber);
+        if (isDuplicate) {
+            const duplicateInfo = getDuplicateInfo(fullName, phoneNumber);
             showDuplicateWarning(duplicateInfo);
-        } else {
-            showNotification('A prediction with this name and phone number already exists. Each person can only submit one prediction.', 'error');
+            return;
         }
+        
+        // Update loading state
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+    } catch (error) {
+        console.error('Error checking duplicates:', error);
+        showNotification('Error checking for duplicates. Please try again.', 'error');
         return;
+    } finally {
+        // Reset button if there was an error
+        if (submitBtn.disabled) {
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        }
     }
     
     // Create prediction object
@@ -647,17 +665,40 @@ function handleScoreSubmission(e) {
         timestamp: new Date().toISOString()
     };
     
-    // Save prediction (in real app, this would go to a server)
-    savePrediction(prediction);
-    
-    // Show success message
-    showNotification(
-        `Prediction submitted successfully! ${selectedMatchData.teamA} ${teamAScore} - ${teamBScore} ${selectedMatchData.teamB}`, 
-        'success'
-    );
-    
-    // Close modal and reset
-    closeCorrectScoreModal();
+    try {
+        // Save prediction
+        const success = await savePrediction(prediction);
+        
+        // Reset button state
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+        
+        if (success) {
+            // Show success message
+            showNotification(
+                `Prediction submitted successfully! ${selectedMatchData.teamA} ${teamAScore} - ${teamBScore} ${selectedMatchData.teamB}`, 
+                'success'
+            );
+        } else {
+            // Show warning for offline mode
+            showNotification(
+                `Prediction saved locally! ${selectedMatchData.teamA} ${teamAScore} - ${teamBScore} ${selectedMatchData.teamB}`, 
+                'warning'
+            );
+        }
+        
+        // Close modal and reset
+        closeCorrectScoreModal();
+        
+    } catch (error) {
+        console.error('Error saving prediction:', error);
+        
+        // Reset button state
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+        
+        showNotification('Error saving prediction. Please try again.', 'error');
+    }
 }
 
 function validatePhoneNumber(phone) {
@@ -666,69 +707,60 @@ function validatePhoneNumber(phone) {
     return phoneRegex.test(phone.replace(/\s/g, ''));
 }
 
-function isDuplicateEntry(fullName, phoneNumber) {
-    // Get existing predictions from localStorage
-    const existingPredictions = JSON.parse(localStorage.getItem('correctScorePredictions') || '[]');
-    
-    // Normalize the input data for comparison
-    const normalizedName = fullName.toLowerCase().trim();
-    const normalizedPhone = phoneNumber.replace(/\s/g, ''); // Remove spaces
-    
-    // Check for duplicates based on name OR phone number
-    const isDuplicate = existingPredictions.some(prediction => {
-        const existingName = prediction.user.name.toLowerCase().trim();
-        const existingPhone = prediction.user.phone.replace(/\s/g, '');
+async function isDuplicateEntry(fullName, phoneNumber) {
+    try {
+        // First try Google Sheets duplicate check
+        if (window.googleSheetsIntegration) {
+            const result = await window.googleSheetsIntegration.checkDuplicate(fullName, phoneNumber);
+            if (result.isDuplicate) {
+                return true;
+            }
+        }
         
-        // Check if either name matches OR phone matches
-        return existingName === normalizedName || existingPhone === normalizedPhone;
-    });
-    
-    return isDuplicate;
+        // Fallback to client-side check
+        return window.clientDataManager.isDuplicateEntry(fullName, phoneNumber);
+    } catch (error) {
+        console.error('Error checking duplicates:', error);
+        // Fallback to client-side check
+        return window.clientDataManager.isDuplicateEntry(fullName, phoneNumber);
+    }
 }
 
 function getDuplicateInfo(fullName, phoneNumber) {
-    // Get existing predictions from localStorage
-    const existingPredictions = JSON.parse(localStorage.getItem('correctScorePredictions') || '[]');
-    
-    // Normalize the input data for comparison
-    const normalizedName = fullName.toLowerCase().trim();
-    const normalizedPhone = phoneNumber.replace(/\s/g, '');
-    
-    // Find the duplicate entry and return details
-    const duplicate = existingPredictions.find(prediction => {
-        const existingName = prediction.user.name.toLowerCase().trim();
-        const existingPhone = prediction.user.phone.replace(/\s/g, '');
-        
-        return existingName === normalizedName || existingPhone === normalizedPhone;
-    });
-    
-    if (duplicate) {
-        return {
-            name: duplicate.user.name,
-            phone: duplicate.user.phone,
-            match: `${duplicate.match.teamA} vs ${duplicate.match.teamB}`,
-            prediction: `${duplicate.prediction.teamAScore} - ${duplicate.prediction.teamBScore}`,
-            date: new Date(duplicate.timestamp).toLocaleDateString()
-        };
-    }
-    
-    return null;
+    // Use client-side data manager (no server required)
+    return window.clientDataManager.getDuplicateInfo(fullName, phoneNumber);
 }
 
-function savePrediction(prediction) {
-    // Get existing predictions from localStorage
-    let predictions = JSON.parse(localStorage.getItem('correctScorePredictions') || '[]');
-    
-    // Add new prediction
-    predictions.push(prediction);
-    
-    // Save to localStorage
-    localStorage.setItem('correctScorePredictions', JSON.stringify(predictions));
-    
-    // Also save to JSON file (in a real server environment, this would be an API call)
-    saveToJSONFile(predictions);
-    
-    console.log('Prediction saved:', prediction);
+async function savePrediction(prediction) {
+    try {
+        // Try Google Sheets first (for collecting all user data)
+        if (window.googleSheetsIntegration) {
+            const sheetsResult = await window.googleSheetsIntegration.submitToGoogleSheets(prediction);
+            
+            if (sheetsResult.success) {
+                console.log('Prediction saved to Google Sheets:', sheetsResult);
+                
+                // Also save locally as backup
+                window.clientDataManager.savePrediction(prediction);
+                return true;
+            }
+        }
+        
+        // Fallback to client-side only if Google Sheets fails
+        const result = window.clientDataManager.savePrediction(prediction);
+        
+        if (result.success) {
+            console.log('Prediction saved locally:', result.data);
+            return true;
+        } else {
+            throw new Error(result.message);
+        }
+        
+    } catch (error) {
+        console.error('Error saving prediction:', error);
+        showNotification('Error saving prediction: ' + error.message, 'error');
+        return false;
+    }
 }
 
 function saveToJSONFile(predictions) {

@@ -61,7 +61,7 @@ function setupLoginForm() {
 }
 
 // Handle login form submission
-function handleLogin(e) {
+async function handleLogin(e) {
     e.preventDefault();
     
     // Check if user is locked out
@@ -86,9 +86,11 @@ function handleLogin(e) {
     loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Authenticating...';
     loginBtn.disabled = true;
     
-    // Simulate authentication delay (remove in production)
-    setTimeout(() => {
-        if (authenticateUser(username, password)) {
+    // Authenticate with server
+    try {
+        const isAuthenticated = await authenticateUser(username, password);
+        
+        if (isAuthenticated) {
             // Successful login
             loginAttempts = 0;
             saveLoginAttempts();
@@ -142,13 +144,30 @@ function handleLogin(e) {
             loginBtn.innerHTML = originalText;
             loginBtn.disabled = false;
         }
-    }, 1000);
+        
+    } catch (error) {
+        console.error('Login error:', error);
+        showNotification('Login failed. Please try again.', 'error');
+        
+        // Reset button state
+        loginBtn.innerHTML = originalText;
+        loginBtn.disabled = false;
+    }
 }
 
-// Authenticate user credentials
+// Authenticate user credentials (client-side only)
 function authenticateUser(username, password) {
-    // In production, this should be a secure server-side authentication
-    return adminCredentials[username] === password;
+    // Use client-side authentication (no server required)
+    const result = window.clientAuth.authenticate(username, password);
+    
+    if (result.success) {
+        // Store user info for admin panel
+        localStorage.setItem('currentUser', JSON.stringify(result.user));
+        return true;
+    } else {
+        console.error('Authentication failed:', result.message);
+        return false;
+    }
 }
 
 // Check if user is currently locked out
