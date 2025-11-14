@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EM88 - Cambodia Sports News</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="nav-container">
+                <div class="logo">
+                    <h1>EM88</h1>
+                    <span>Cambodia Sports News</span>
+                </div>
+                <nav class="nav-menu">
+                    <ul>
+                        <li><a href="#home" class="active">Home</a></li>
+                        <li class="dropdown">
+                            <a href="#sports">Sports <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="cambodia-futsal-2025.html">Cambodia Futsal</a></li>
+                                <li><a href="#cpl">CPL</a></li>
+                                <li><a href="#volleyball">Volleyball</a></li>
+                                <li><a href="#boxing">Boxing</a></li>
+                                <li><a href="#international">International</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#social">Social</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="admin-login.html" class="admin-link">Admin</a></li>
+                    </ul>
+                </nav>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+                <div class="mobile-menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h2>🏆 Welcome to EM88 Sports! 🏆</h2>
+                <p>Your friendly home for all Cambodia sports news! Join our community and stay updated with exciting news from Cambodia Futsal, CPL, Volleyball, Boxing, and International Sports. Let's celebrate sports together! 🎉</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary">Latest News</button>
+                    <button class="btn-secondary">Watch Live</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="assets/Next week match.jpg" alt="Next Week Match - Cambodia Futsal">
+            </div>
+        </section>
+
+        <!-- Promotional Banners -->
+        <section class="promo-banners">
+            <div class="promo-container">
+                <div class="promo-banner multi-matches">
+                    <div class="promo-content">
+                        <div class="promo-icon">
+                            <div class="icon-bg">
+                                <span class="icon-symbol">$</span>
+                                <div class="icon-dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <span class="icon-x">×</span>
+                            </div>
+                        </div>
+                        <h3>Multi Matches</h3>
+                        <p>Predict multiple match winners</p>
+                        <div class="promo-cta">
+                            <button class="cta-button">Play Now</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="promo-banner correct-score">
+                    <div class="promo-content">
+                        <div class="promo-icon">
+                            <div class="icon-bg">
+                                <div class="badge-icon">
+                                    <div class="badge-circle">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <div class="badge-ribbon"></div>
+                                </div>
+                            </div>
+                            <span class="new-badge">New</span>
+                        </div>
+                        <h3>Correct Score</h3>
+                        <p>Guess the exact final score</p>
+                        <div class="promo-cta">
+                            <button class="cta-button" onclick="openCorrectScoreModal()">Try Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content Area with Sidebar Ads -->
+        <div class="main-content-wrapper">
+            <!-- Left Sidebar Ad -->
+            <div id="leftAd" class="ad-banner left-ad">
+                <div class="ad-content">
+                    <img src="https://via.placeholder.com/160x600/4ECDC4/FFFFFF?text=Energy+Drink+Special" alt="Left Ad">
+                    <button class="close-ad" onclick="closeAd('leftAd')">&times;</button>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Top Ad Banner -->
+                <div id="topAdBanner" class="ad-banner top-ad">
+                    <div class="ad-content">
+                        <img src="/assets/ads/Banner-lower-third.png" alt="Top Ad">
+                        <button class="close-ad" onclick="closeAd('topAdBanner')">&times;</button>
+                    </div>
+                </div>
+                
+                <!-- Featured News -->
+                <section class="featured-news">
+                    <div class="news-header">
+                        <h3>LATEST NEWS</h3>
+                        <a href="#" class="view-all">ALL >></a>
+                    </div>
+                    
+                    <div class="news-grid-modern">
+                        <article class="news-card-modern large">
+                            <div class="news-image">
+                                <img src="/assets/LKU_001.jpg" alt="Futsal News">
+                                <div class="news-overlay">
+                                    <div class="news-meta-overlay">
+                                        <span class="news-date"><i class="fas fa-calendar"></i> 13 Nov 2025 04:17</span>
+                                        <span class="news-views"><i class="fas fa-eye"></i> 26</span>
+                                    </div>
+                                    <div class="news-content-overlay">
+                                        <a href="cambodia-futsal-2025.html" class="category">Cambodia Futsal 2025</a>
+                                        <h4>LUCKY FC VS SYBELLE</h4>
+                                        <p>ថ្ងៃអាទិត្យ ទី០៩ ខែវិច្ឆិកា ឆ្នាំ២០២៥ LUCKY FC 3-5 SYBELLE</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                        
+                        <article class="news-card-modern">
+                            <div class="news-image">
+                                <img src="https://via.placeholder.com/300x200/3498DB/FFFFFF?text=CPL+Update" alt="CPL News">
+                                <div class="news-overlay">
+                                    <div class="news-meta-overlay">
+                                        <span class="news-date"><i class="fas fa-calendar"></i> 12 Nov 2025 04:37</span>
+                                        <span class="news-views"><i class="fas fa-eye"></i> 856</span>
+                                    </div>
+                                    <div class="news-content-overlay">
+                                        <span class="category">CPL</span>
+                                        <h4>CPL Season 2024 Kicks Off</h4>
+                                        <p>The new season promises exciting matches...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                        
+                        <article class="news-card-modern">
+                            <div class="news-image">
+                                <img src="https://via.placeholder.com/300x200/9B59B6/FFFFFF?text=Volleyball+Tournament" alt="Volleyball News">
+                                <div class="news-overlay">
+                                    <div class="news-meta-overlay">
+                                        <span class="news-date"><i class="fas fa-calendar"></i> 10 Nov 2025 03:49</span>
+                                        <span class="news-views"><i class="fas fa-eye"></i> 642</span>
+                                    </div>
+                                    <div class="news-content-overlay">
+                                        <span class="category">Volleyball</span>
+                                        <h4>National Volleyball Tournament</h4>
+                                        <p>Teams prepare for the upcoming tournament...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                        
+                        <article class="news-card-modern">
+                            <div class="news-image">
+                                <img src="https://via.placeholder.com/300x200/E67E22/FFFFFF?text=Boxing+Championship" alt="Boxing News">
+                                <div class="news-overlay">
+                                    <div class="news-meta-overlay">
+                                        <span class="news-date"><i class="fas fa-calendar"></i> 07 Nov 2025 03:19</span>
+                                        <span class="news-views"><i class="fas fa-eye"></i> 428</span>
+                                    </div>
+                                    <div class="news-content-overlay">
+                                        <span class="category">Boxing</span>
+                                        <h4>Cambodia Boxing Championship</h4>
+                                        <p>Local fighters compete for national titles...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Sidebar Ads -->
+            <div class="right-sidebar">
+                <div id="rightAd1" class="ad-banner right-ad right-ad-1">
+                    <div class="ad-content">
+                        <img src="https://via.placeholder.com/160x300/45B7D1/FFFFFF?text=Sports+Betting+App" alt="Right Ad 1">
+                        <button class="close-ad" onclick="closeAd('rightAd1')">&times;</button>
+                    </div>
+                </div>
+
+                <div id="rightAd2" class="ad-banner right-ad right-ad-2">
+                    <div class="ad-content">
+                        <img src="https://via.placeholder.com/160x300/96CEB4/FFFFFF?text=Fitness+Center+Membership" alt="Right Ad 2">
+                        <button class="close-ad" onclick="closeAd('rightAd2')">&times;</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sports Categories -->
+        <section class="sports-categories">
+            <h3>🏅 Explore Our Sports World! 🏅</h3>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-futbol"></i>
+                    </div>
+                    <h4>Cambodia Futsal</h4>
+                    <p>Latest updates from local futsal leagues and tournaments</p>
+                    <a href="cambodia-futsal-2025.html" class="category-link">View News</a>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h4>CPL</h4>
+                    <p>Cambodia Premier League news and match results</p>
+                    <a href="#cpl" class="category-link">View News</a>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-volleyball-ball"></i>
+                    </div>
+                    <h4>Volleyball</h4>
+                    <p>National and regional volleyball competitions</p>
+                    <a href="#volleyball" class="category-link">View News</a>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-fist-raised"></i>
+                    </div>
+                    <h4>Boxing</h4>
+                    <p>Boxing matches and fighter profiles</p>
+                    <a href="#boxing" class="category-link">View News</a>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h4>International</h4>
+                    <p>Global sports news and international competitions</p>
+                    <a href="#international" class="category-link">View News</a>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4>Social</h4>
+                    <p>Community sports events and social activities</p>
+                    <a href="#social" class="category-link">View News</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Latest Articles -->
+        <section class="latest-articles">
+            <h3>Latest Articles</h3>
+            <div class="articles-grid">
+                <article class="article-card">
+                    <img src="https://via.placeholder.com/250x150/F39C12/FFFFFF?text=Boxing+Match" alt="Boxing">
+                    <div class="article-content">
+                        <span class="category">Boxing</span>
+                        <h4>Championship Fight This Friday</h4>
+                        <p>Two local champions will face off in what promises to be an exciting match...</p>
+                        <div class="article-meta">
+                            <span><i class="fas fa-calendar"></i> Dec 15, 2024</span>
+                            <span><i class="fas fa-user"></i> Sports Editor</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="article-card">
+                    <img src="https://via.placeholder.com/250x150/27AE60/FFFFFF?text=International+News" alt="International">
+                    <div class="article-content">
+                        <span class="category">International</span>
+                        <h4>World Cup Qualifiers Update</h4>
+                        <p>Latest results from the ongoing World Cup qualification matches...</p>
+                        <div class="article-meta">
+                            <span><i class="fas fa-calendar"></i> Dec 14, 2024</span>
+                            <span><i class="fas fa-user"></i> International Desk</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="article-card">
+                    <img src="https://via.placeholder.com/250x150/E67E22/FFFFFF?text=Social+Event" alt="Social">
+                    <div class="article-content">
+                        <span class="category">Social</span>
+                        <h4>Community Sports Festival</h4>
+                        <p>Annual sports festival brings together athletes from across the region...</p>
+                        <div class="article-meta">
+                            <span><i class="fas fa-calendar"></i> Dec 13, 2024</span>
+                            <span><i class="fas fa-user"></i> Community Reporter</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Newsletter Signup -->
+        <section class="newsletter">
+            <div class="newsletter-content">
+                <h3>📧 Join Our Sports Family! 📧</h3>
+                <p>Subscribe to our newsletter and never miss the exciting sports action! Get exclusive updates, match highlights, and behind-the-scenes content delivered straight to your inbox! 🚀</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>EM88</h4>
+                    <p>Your trusted source for Cambodia sports news and updates.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Sports</h4>
+                    <ul>
+                        <li><a href="#futsal">Cambodia Futsal</a></li>
+                        <li><a href="#cpl">CPL</a></li>
+                        <li><a href="#volleyball">Volleyball</a></li>
+                        <li><a href="#boxing">Boxing</a></li>
+                        <li><a href="#international">International</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-envelope"></i> info@em88.com</p>
+                    <p><i class="fas fa-phone"></i> +855 12 345 678</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Phnom Penh, Cambodia</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 EM88. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Popup Ad Modal -->
+    <div id="popupModal" class="popup-modal">
+        <div class="popup-content">
+            <span class="popup-close" onclick="closePopup()">&times;</span>
+            <img src="/assets/ads/LK1U_FN1.jpg" alt="Welcome Popup">
+            <div class="popup-text">
+                <h3>Welcome to EM88!</h3>
+                <p>Get 50% off on premium sports content subscription</p>
+                <button class="btn-primary" onclick="closePopup()">Claim Offer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Correct Score Modal -->
+    <div id="correctScoreModal" class="correct-score-modal">
+        <div class="modal-overlay" onclick="closeCorrectScoreModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🎯 Correct Score Prediction</h2>
+                <span class="modal-close" onclick="closeCorrectScoreModal()">&times;</span>
+            </div>
+            
+            <div class="modal-body">
+                <!-- Match Selection Step -->
+                <div id="matchSelection" class="step-content active">
+                    <h3>Select a Match to Predict</h3>
+                    <div class="matches-container">
+                        <!-- Match 1 -->
+                        <div class="match-card-prediction" onclick="selectMatch(1)">
+                            <div class="match-info">
+                                <div class="match-date">Sat, Nov 22<br><span class="match-time">18:00</span></div>
+                            </div>
+                            <div class="teams-section">
+                                <div class="team-logo">
+                                    <img src="/assets/logo club/LUCKY_FC.png" alt="Lucky FC" onerror="this.src='https://via.placeholder.com/60x60/28a745/FFFFFF?text=LFC'">
+                                </div>
+                                <div class="vs-section">VS</div>
+                                <div class="team-logo">
+                                    <img src="/assets/logo club/Sybell_FC.jpg" alt="RCAF FC" onerror="this.src='https://via.placeholder.com/60x60/dc3545/FFFFFF?text=RCAF'">
+                                </div>
+                            </div>
+                            <div class="pool-info">
+                                <div class="pool-amount">POOL<br><span class="amount">1,950</span></div>
+                                <div class="star-badge">⭐ STAR THIS WEEK</div>
+                            </div>
+                            <button class="select-match-btn">ជ្រើសរើសម្ចាស់នេះ</button>
+                        </div>
+
+                        <!-- Match 2 -->
+                        <div class="match-card-prediction" onclick="selectMatch(2)">
+                            <div class="match-info">
+                                <div class="match-date">Sat, Nov 22<br><span class="match-time">18:00</span></div>
+                            </div>
+                            <div class="teams-section">
+                                <div class="team-logo">
+                                    <img src="/assets/logo club/PHNOM_PENH_FC.png" alt="Phnom Penh FC" onerror="this.src='https://via.placeholder.com/60x60/3498db/FFFFFF?text=PPFC'">
+                                </div>
+                                <div class="vs-section">VS</div>
+                                <div class="team-logo">
+                                    <img src="/assets/logo club/ANGKOR_WARRIORS.png" alt="Angkor Warriors" onerror="this.src='https://via.placeholder.com/60x60/e74c3c/FFFFFF?text=AW'">
+                                </div>
+                            </div>
+                            <div class="pool-info">
+                                <div class="pool-amount">POOL<br><span class="amount">998</span></div>
+                                <div class="star-badge">⭐ STAR THIS WEEK</div>
+                            </div>
+                            <button class="select-match-btn">ជ្រើសរើសម្ចាស់នេះ</button>
+                        </div>
+
+                        <!-- Match 3 -->
+                        <div class="match-card-prediction" onclick="selectMatch(3)">
+                            <div class="match-info">
+                                <div class="match-date">Sun, Nov 23<br><span class="match-time">19:30</span></div>
+                            </div>
+                            <div class="teams-section">
+                                <div class="team-logo">
+                                    <img src="/assets/logo club/MEKONG_UNITED.png" alt="Mekong United" onerror="this.src='https://via.placeholder.com/60x60/9b59b6/FFFFFF?text=MU'">
+                                </div>
+                                <div class="vs-section">VS</div>
+                                <div class="team-logo">
+                                    <img src="/assets/logo club/KAMPOT_TIGERS.png" alt="Kampot Tigers" onerror="this.src='https://via.placeholder.com/60x60/f39c12/FFFFFF?text=KT'">
+                                </div>
+                            </div>
+                            <div class="pool-info">
+                                <div class="pool-amount">POOL<br><span class="amount">1,245</span></div>
+                                <div class="star-badge">⭐ STAR THIS WEEK</div>
+                            </div>
+                            <button class="select-match-btn">ជ្រើសរើសម្ចាស់នេះ</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prediction Form Step -->
+                <div id="predictionForm" class="step-content">
+                    <div class="selected-match-info">
+                        <h3>Selected Match</h3>
+                        <div id="selectedMatchDisplay" class="selected-match-display"></div>
+                    </div>
+                    
+                    <form id="scoreForm" class="score-prediction-form">
+                        <div class="form-group">
+                            <label for="fullName">Full Name:</label>
+                            <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phoneNumber">Phone Number:</label>
+                            <input type="tel" id="phoneNumber" name="phoneNumber" required placeholder="Enter your phone number">
+                        </div>
+                        
+                        <div class="score-selection">
+                            <h4>Predict the Final Score</h4>
+                            <div class="score-inputs">
+                                <div class="team-score">
+                                    <label id="teamALabel">Team A</label>
+                                    <select id="teamAScore" name="teamAScore" required>
+                                        <option value="">Score</option>
+                                        <option value="0">0</option>
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="4">4</option>
+                                        <option value="5">5</option>
+                                        <option value="6">6</option>
+                                        <option value="7">7</option>
+                                        <option value="8">8</option>
+                                        <option value="9">9</option>
+                                        <option value="10">10</option>
+                                        <option value="11">11</option>
+                                        <option value="12">12</option>
+                                        <option value="13">13</option>
+                                        <option value="14">14</option>
+                                        <option value="15">15</option>
+                                        <option value="16">16</option>
+                                        <option value="17">17</option>
+                                        <option value="18">18</option>
+                                        <option value="19">19</option>
+                                        <option value="20">20</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="vs-divider">VS</div>
+                                
+                                <div class="team-score">
+                                    <label id="teamBLabel">Team B</label>
+                                    <select id="teamBScore" name="teamBScore" required>
+                                        <option value="">Score</option>
+                                        <option value="0">0</option>
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="4">4</option>
+                                        <option value="5">5</option>
+                                        <option value="6">6</option>
+                                        <option value="7">7</option>
+                                        <option value="8">8</option>
+                                        <option value="9">9</option>
+                                        <option value="10">10</option>
+                                        <option value="11">11</option>
+                                        <option value="12">12</option>
+                                        <option value="13">13</option>
+                                        <option value="14">14</option>
+                                        <option value="15">15</option>
+                                        <option value="16">16</option>
+                                        <option value="17">17</option>
+                                        <option value="18">18</option>
+                                        <option value="19">19</option>
+                                        <option value="20">20</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn-back" onclick="goBackToMatches()">Back to Matches</button>
+                            <button type="submit" class="btn-submit">Submit Prediction</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

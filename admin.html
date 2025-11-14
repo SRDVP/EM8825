@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - EM88 Sports</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- SheetJS for Excel export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <!-- jsPDF for PDF export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="nav-container">
+                <div class="logo">
+                    <h1>EM88</h1>
+                    <span>Admin Panel</span>
+                </div>
+                <nav class="nav-menu">
+                    <ul>
+                        <li><a href="index.html">Back to Home</a></li>
+                        <li><a href="#dashboard" class="active">Dashboard</a></li>
+                        <li><a href="#predictions">Predictions</a></li>
+                        <li><a href="#export">Export</a></li>
+                        <li><a href="#" onclick="logout()" class="logout-link">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a></li>
+                    </ul>
+                </nav>
+                <div class="user-info">
+                    <i class="fas fa-user-shield"></i>
+                    <span id="currentUser">Loading...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Admin Dashboard -->
+        <section class="admin-dashboard">
+            <div class="dashboard-header">
+                <h2>🎯 Correct Score Predictions Dashboard</h2>
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalPredictions">0</h3>
+                            <p>Total Predictions</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-futbol"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalMatches">0</h3>
+                            <p>Matches Predicted</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="todayPredictions">0</h3>
+                            <p>Today's Predictions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Export Controls -->
+            <div class="export-controls">
+                <h3>📊 Export Data</h3>
+                <div class="export-buttons">
+                    <button class="export-btn excel-btn" onclick="exportToExcel()">
+                        <i class="fas fa-file-excel"></i>
+                        Export to Excel
+                    </button>
+                    <button class="export-btn pdf-btn" onclick="exportToPDF()">
+                        <i class="fas fa-file-pdf"></i>
+                        Export to PDF
+                    </button>
+                    <button class="export-btn json-btn" onclick="exportToJSON()">
+                        <i class="fas fa-file-code"></i>
+                        Download JSON
+                    </button>
+                    <button class="export-btn clear-btn" onclick="clearAllData()">
+                        <i class="fas fa-trash"></i>
+                        Clear All Data
+                    </button>
+                </div>
+            </div>
+
+            <!-- Predictions Table -->
+            <div class="predictions-table-container">
+                <h3>📋 Recent Predictions</h3>
+                <div class="table-controls">
+                    <input type="text" id="searchInput" placeholder="Search predictions..." class="search-input">
+                    <select id="matchFilter" class="filter-select">
+                        <option value="">All Matches</option>
+                    </select>
+                    <select id="dateFilter" class="filter-select">
+                        <option value="">All Dates</option>
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                    </select>
+                </div>
+                <div class="table-wrapper">
+                    <table id="predictionsTable" class="predictions-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Date & Time</th>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Match</th>
+                                <th>Prediction</th>
+                                <th>Pool</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="predictionsTableBody">
+                            <!-- Data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-pagination">
+                    <button id="prevPage" class="pagination-btn" onclick="changePage(-1)">
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                    <span id="pageInfo" class="page-info">Page 1 of 1</span>
+                    <button id="nextPage" class="pagination-btn" onclick="changePage(1)">
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>EM88 Admin</h4>
+                    <p>Manage predictions and export data efficiently.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Actions</h4>
+                    <ul>
+                        <li><a href="#" onclick="refreshData()">Refresh Data</a></li>
+                        <li><a href="#" onclick="exportToExcel()">Export Excel</a></li>
+                        <li><a href="#" onclick="exportToPDF()">Export PDF</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 EM88 Sports Admin Panel. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
